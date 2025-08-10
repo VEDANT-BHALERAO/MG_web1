@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Staff | MyCollege</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (localStorage.getItem("isAdmin") !== "true") {
+      alert("Access denied. Admins only.");
+      window.location.href = "admin-login.html";
+    }
+  </script>
+  
+  <div class="text-right px-6 pt-4">
+    <button onclick="logout()" class="text-sm text-red-500 hover:underline">Logout</button>
+  </div>
+  
+  <script>
+    function logout() {
+      localStorage.removeItem("isAdmin");
+      window.location.href = "admin-login.html";
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <header class="p-4 shadow bg-white flex justify-between items-center">
+    <h1 class="text-xl font-bold">Admin Panel - Add Staff</h1>
+    <a href="staff.html" class="text-blue-600 hover:underline">← Back to Staff Page</a>
+  </header>
+
+  <!-- Paste the form code here -->
+  <section class="max-w-xl mx-auto px-6 py-10">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Add New Staff Member</h2>
+
+    <form id="staffUploadForm" class="space-y-4" enctype="multipart/form-data">
+      <div>
+        <label for="photo" class="block text-sm font-medium text-gray-700">Photo</label>
+        <input type="file" id="photo" name="photo" accept="image/*"
+               class="mt-1 block w-full border rounded p-2 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:bg-blue-600 file:text-white hover:file:bg-blue-700">
+      </div>
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+        <input type="text" id="name" name="name" required
+               class="mt-1 block w-full border rounded p-2">
+      </div>
+      <div>
+        <label for="department" class="block text-sm font-medium text-gray-700">Department</label>
+        <input type="text" id="department" name="department" required
+               class="mt-1 block w-full border rounded p-2">
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+        <input type="email" id="email" name="email" required
+               class="mt-1 block w-full border rounded p-2">
+      </div>
+      <button type="submit"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">
+        Upload Staff Member
+      </button>
+    </form>
+
+    <div id="uploadMessage" class="mt-4 text-center text-green-600 hidden">
+      ✅ Staff member uploaded successfully!
+    </div>
+  </section>
+
+  <!-- Dummy form script -->
+  <script>
+    document.getElementById('staffUploadForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('uploadMessage').classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
